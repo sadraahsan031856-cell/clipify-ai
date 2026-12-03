@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipify AI - Video Clipper</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:white;
+}
+header{
+ padding:22px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #263044;
+}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa}
+nav a{color:#ddd;text-decoration:none;margin-left:20px}
+.hero{
+ text-align:center;
+ padding:90px 20px 55px;
+}
+.hero h1{font-size:45px;margin:10px}
+.hero h1 span{color:#60a5fa}
+.hero p{color:#aab5c7;line-height:1.6}
+.panel{
+ max-width:650px;
+ margin:25px auto;
+ background:#151f31;
+ padding:25px;
+ border-radius:18px;
+}
+input{
+ width:100%;
+ padding:16px;
+ border:1px solid #39465c;
+ border-radius:9px;
+ background:#080d19;
+ color:white;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:16px;
+ margin-top:15px;
+ border:0;
+ border-radius:9px;
+ background:#2563eb;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+#status{color:#60a5fa;text-align:center;margin-top:15px}
+.features{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:18px;
+ padding:30px 15px 70px;
+}
+.feature{
+ background:#151f31;
+ padding:25px;
+ border-radius:12px;
+ width:210px;
+ text-align:center;
+}
+footer{text-align:center;color:#8793a7;padding:25px}
+@media(max-width:600px){
+ .hero h1{font-size:32px}
+ nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✂ Clipify AI</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#features">Features</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Turn Videos Into <span>Viral Clips</span></h1>
+ <p>Paste your YouTube video link and create amazing Shorts and Reels.</p>
+
+ <div class="panel">
+  <input id="videoUrl" type="url"
+   placeholder="Paste YouTube video URL here">
+  <button onclick="generateClips()">Generate AI Clips ✨</button>
+  <div id="status"></div>
+ </div>
+</section>
+
+<section class="features" id="features">
+ <div class="feature">
+  <h2>🤖 AI Clipping</h2>
+  <p>Find interesting video moments.</p>
+ </div>
+ <div class="feature">
+  <h2>📱 9:16 Format</h2>
+  <p>Vertical Shorts and Reels.</p>
+ </div>
+ <div class="feature">
+  <h2>💬 Subtitles</h2>
+  <p>Captions for your videos.</p>
+ </div>
+ <div class="feature">
+  <h2>⬇ Download</h2>
+  <p>Download your finished clips.</p>
+ </div>
+</section>
+
+<footer>
+ Clipify AI © 2026 | Made with ❤️
+</footer>
+
+<script>
+function generateClips(){
+ const url=document.getElementById("videoUrl").value.trim();
+ const status=document.getElementById("status");
+
+ if(!url){
+  status.textContent="Please paste a video link first.";
+  return;
+ }
+
+ if(!url.includes("youtube.com") &&
+    !url.includes("youtu.be")){
+  status.textContent="Please enter a valid YouTube link.";
+  return;
+ }
+
+ status.textContent=
+ "Link received! AI processing backend is not connected yet.";
+}
+</script>
+
+</body>
+</html>
