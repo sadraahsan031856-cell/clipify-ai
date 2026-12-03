@@ -4,15 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clipify AI - Video Clipper</title>
+<title>Clipify AI - AI Video Clipper</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#080d19;
  color:white;
 }
+
 header{
  padding:22px 8%;
  display:flex;
@@ -20,15 +23,36 @@ header{
  align-items:center;
  border-bottom:1px solid #263044;
 }
-.logo{font-size:25px;font-weight:bold;color:#60a5fa}
-nav a{color:#ddd;text-decoration:none;margin-left:20px}
+
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#60a5fa;
+}
+
+nav a{
+ color:#ddd;
+ text-decoration:none;
+ margin-left:20px;
+}
+
 .hero{
  text-align:center;
- padding:90px 20px 55px;
+ padding:75px 20px 45px;
 }
-.hero h1{font-size:45px;margin:10px}
+
+.hero h1{
+ font-size:45px;
+ margin:10px;
+}
+
 .hero h1 span{color:#60a5fa}
-.hero p{color:#aab5c7;line-height:1.6}
+
+.hero p{
+ color:#aab5c7;
+ line-height:1.6;
+}
+
 .panel{
  max-width:650px;
  margin:25px auto;
@@ -36,6 +60,7 @@ nav a{color:#ddd;text-decoration:none;margin-left:20px}
  padding:25px;
  border-radius:18px;
 }
+
 input{
  width:100%;
  padding:16px;
@@ -45,6 +70,7 @@ input{
  color:white;
  font-size:15px;
 }
+
 button{
  width:100%;
  padding:16px;
@@ -57,8 +83,21 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
+
 button:hover{background:#1d4ed8}
-#status{color:#60a5fa;text-align:center;margin-top:15px}
+
+button:disabled{
+ opacity:.6;
+ cursor:wait;
+}
+
+#status{
+ color:#60a5fa;
+ text-align:center;
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+
 .features{
  display:flex;
  flex-wrap:wrap;
@@ -66,6 +105,7 @@ button:hover{background:#1d4ed8}
  gap:18px;
  padding:30px 15px 70px;
 }
+
 .feature{
  background:#151f31;
  padding:25px;
@@ -73,13 +113,21 @@ button:hover{background:#1d4ed8}
  width:210px;
  text-align:center;
 }
-footer{text-align:center;color:#8793a7;padding:25px}
+
+footer{
+ text-align:center;
+ color:#8793a7;
+ padding:25px;
+}
+
 @media(max-width:600px){
  .hero h1{font-size:32px}
  nav{display:none}
+ .feature{width:100%;max-width:320px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -91,34 +139,52 @@ footer{text-align:center;color:#8793a7;padding:25px}
 </header>
 
 <section class="hero">
+
  <h1>Turn Videos Into <span>Viral Clips</span></h1>
- <p>Paste your YouTube video link and create amazing Shorts and Reels.</p>
+
+ <p>
+ Paste your YouTube video link and start creating Shorts and Reels.
+ </p>
 
  <div class="panel">
-  <input id="videoUrl" type="url"
-   placeholder="Paste YouTube video URL here">
-  <button onclick="generateClips()">Generate AI Clips ✨</button>
+
+  <input
+   id="videoUrl"
+   type="url"
+   placeholder="Paste YouTube video URL here"
+  >
+
+  <button id="generateBtn" onclick="generateClips()">
+   Generate AI Clips ✨
+  </button>
+
   <div id="status"></div>
+
  </div>
 </section>
 
 <section class="features" id="features">
+
  <div class="feature">
   <h2>🤖 AI Clipping</h2>
-  <p>Find interesting video moments.</p>
+  <p>Prepare interesting video moments.</p>
  </div>
+
  <div class="feature">
   <h2>📱 9:16 Format</h2>
   <p>Vertical Shorts and Reels.</p>
  </div>
+
  <div class="feature">
   <h2>💬 Subtitles</h2>
-  <p>Captions for your videos.</p>
+  <p>Caption support coming soon.</p>
  </div>
+
  <div class="feature">
   <h2>⬇ Download</h2>
-  <p>Download your finished clips.</p>
+  <p>Clip download support coming soon.</p>
  </div>
+
 </section>
 
 <footer>
@@ -126,24 +192,58 @@ footer{text-align:center;color:#8793a7;padding:25px}
 </footer>
 
 <script>
-function generateClips(){
- const url=document.getElementById("videoUrl").value.trim();
- const status=document.getElementById("status");
+
+async function generateClips(){
+
+ const url = document.getElementById("videoUrl").value.trim();
+ const status = document.getElementById("status");
+ const button = document.getElementById("generateBtn");
 
  if(!url){
-  status.textContent="Please paste a video link first.";
+  status.textContent = "Please paste a YouTube link first.";
   return;
  }
 
- if(!url.includes("youtube.com") &&
-    !url.includes("youtu.be")){
-  status.textContent="Please enter a valid YouTube link.";
+ if(!url.includes("youtube.com") && !url.includes("youtu.be")){
+  status.textContent = "Please enter a valid YouTube link.";
   return;
  }
 
- status.textContent=
- "Link received! AI processing backend is not connected yet.";
+ button.disabled = true;
+ button.textContent = "Processing...";
+ status.textContent = "Connecting to Clipify AI...";
+
+ try{
+
+  const response = await fetch("http://127.0.0.1:5000/generate",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({url:url})
+  });
+
+  const result = await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error || "Processing failed");
+  }
+
+  status.textContent = "Video downloaded: " + result.title;
+
+ }catch(error){
+
+  status.textContent = "Connection error: " + error.message;
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "Generate AI Clips ✨";
+
+ }
+
 }
+
 </script>
 
 </body>
